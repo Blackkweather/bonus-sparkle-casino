@@ -1,19 +1,27 @@
 import { motion } from 'framer-motion';
 import CountUp from 'react-countup';
 import { useInView } from 'react-intersection-observer';
-import { TrendingUp, DollarSign, Star, Sparkles, Gift, Clock } from 'lucide-react';
+import { BarChart3 } from 'lucide-react';
 import { platformStats } from '@/data/mockBonuses';
+import { 
+  CasinoChipStackIcon, 
+  MoneyBagIcon, 
+  DiamondIcon, 
+  CrownIcon, 
+  JackpotIcon, 
+  DiceIcon 
+} from '@/components/icons/CasinoIcons';
 
 const stats = [
   { 
-    icon: TrendingUp, 
+    icon: CasinoChipStackIcon, 
     value: platformStats.totalBonuses, 
     label: 'Total Bonuses',
     color: 'text-casino-purple',
     suffix: '',
   },
   { 
-    icon: DollarSign, 
+    icon: MoneyBagIcon, 
     value: platformStats.totalValue, 
     label: 'Total Value',
     color: 'text-casino-gold',
@@ -21,7 +29,7 @@ const stats = [
     format: true,
   },
   { 
-    icon: Star, 
+    icon: DiamondIcon, 
     value: platformStats.averageRating, 
     label: 'Avg Rating',
     color: 'text-casino-gold',
@@ -29,19 +37,19 @@ const stats = [
     suffix: '/5',
   },
   { 
-    icon: Sparkles, 
+    icon: CrownIcon, 
     value: platformStats.newThisWeek, 
     label: 'New This Week',
     color: 'text-casino-green',
   },
   { 
-    icon: Gift, 
+    icon: JackpotIcon, 
     value: platformStats.welcomeBonuses, 
     label: 'Welcome Bonuses',
     color: 'text-casino-purple',
   },
   { 
-    icon: Clock, 
+    icon: DiceIcon, 
     value: platformStats.averageWagering, 
     label: 'Avg Wagering',
     color: 'text-casino-green',
@@ -70,8 +78,9 @@ export function LiveStats() {
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <h2 className="text-3xl font-bold text-foreground mb-2">
-            📊 Live Platform Statistics
+          <h2 className="text-3xl font-bold text-foreground mb-2 flex items-center justify-center gap-2">
+            <BarChart3 className="w-8 h-8 text-accent" />
+            Live Platform Statistics
           </h2>
           <p className="text-muted-foreground">
             Updated in real-time from our database

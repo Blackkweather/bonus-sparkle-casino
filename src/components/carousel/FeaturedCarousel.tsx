@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, Trophy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CasinoBonus } from '@/types/bonus';
 import { BonusBadge, getBonusBadges } from '@/components/badges/BonusBadge';
@@ -37,8 +37,9 @@ export function FeaturedCarousel({ bonuses }: FeaturedCarouselProps) {
           className="flex items-center justify-between mb-8"
         >
           <div>
-            <h2 className="text-3xl font-bold text-foreground mb-2">
-              🏆 Featured Bonuses
+            <h2 className="text-3xl font-bold text-foreground mb-2 flex items-center gap-2">
+              <Trophy className="w-8 h-8 text-accent" />
+              Featured Bonuses
             </h2>
             <p className="text-muted-foreground">
               Hand-picked top offers from our experts

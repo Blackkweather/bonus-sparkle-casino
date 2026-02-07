@@ -1,34 +1,39 @@
 import { motion } from 'framer-motion';
-import { Gift, Sparkles, Coins, RefreshCw, Trophy } from 'lucide-react';
 import { mockBonuses } from '@/data/mockBonuses';
 import { BonusType } from '@/types/bonus';
 import { cn } from '@/lib/utils';
+import { 
+  MoneyBagIcon, 
+  PokerChipIcon, 
+  SlotMachineIcon, 
+  CasinoChipStackIcon 
+} from '@/components/icons/CasinoIcons';
 
 const categories = [
   { 
     type: 'welcome' as BonusType, 
-    icon: Gift, 
+    icon: MoneyBagIcon, 
     label: 'Welcome Bonuses',
     description: 'Best first deposit offers',
     gradient: 'from-casino-purple to-casino-purple/50',
   },
   { 
     type: 'nodeposit' as BonusType, 
-    icon: Sparkles, 
+    icon: PokerChipIcon, 
     label: 'No Deposit',
     description: 'Free bonuses, no risk',
     gradient: 'from-casino-gold to-casino-gold/50',
   },
   { 
     type: 'freespins' as BonusType, 
-    icon: Coins, 
+    icon: SlotMachineIcon, 
     label: 'Free Spins',
     description: 'Spin the reels for free',
     gradient: 'from-casino-green to-casino-green/50',
   },
   { 
     type: 'cashback' as BonusType, 
-    icon: RefreshCw, 
+    icon: CasinoChipStackIcon, 
     label: 'Cashback',
     description: 'Get money back on losses',
     gradient: 'from-casino-red to-casino-red/50',
@@ -53,8 +58,9 @@ export function CategoryQuickLinks({ onCategoryClick }: CategoryQuickLinksProps)
           transition={{ duration: 0.6 }}
           className="text-center mb-10"
         >
-          <h2 className="text-3xl font-bold text-foreground mb-2">
-            🎰 Browse by Category
+          <h2 className="text-3xl font-bold text-foreground mb-2 flex items-center justify-center gap-3">
+            <LayoutGrid className="w-8 h-8 text-casino-gold" />
+            Browse by Category
           </h2>
           <p className="text-muted-foreground">
             Find the perfect bonus type for your play style

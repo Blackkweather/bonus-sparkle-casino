@@ -1,0 +1,273 @@
+/* Scroll Animation Sequence: BONUS → zoom into N → image in N → full image + POWERFUL → POWERFUL + COMPARATOR */
+
+.cinematic-split-hero {
+  --hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hero-zoom: 1;
+  --hero-image-split: 0;
+  --hero-frame1-opacity: 1;
+  --hero-full-image-opacity: 0;
+  --hero-reveal: 0;
+  --hero-powerful-split: 0;
+  --hero-powerful-opacity: 0;
+  --hero-comparator-opacity: 0;
+  --hero-powerful-slide: 0;
+  --hero-comparator-slide: 0;
+}
+
+.cinematic-split-hero__track {
+  position: relative;
+}
+
+.cinematic-split-hero__sticky {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cinematic-bg, #0a0a0a);
+}
+
+.cinematic-split-hero__bg {
+  position: absolute;
+  inset: 0;
+  background: var(--cinematic-bg, #0a0a0a);
+  z-index: 0;
+}
+
+/* Full image layer (Frame 2 & 3) */
+.cinematic-split-hero__frame--full-image {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s var(--hero-ease);
+}
+
+.cinematic-split-hero__full-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Expanding circle reveal: image “emerges from N” for smooth transition */
+.cinematic-split-hero__full-image--reveal {
+  clip-path: circle(calc(var(--hero-reveal, 0) * 150%) at 50% 50%);
+  -webkit-clip-path: circle(calc(var(--hero-reveal, 0) * 150%) at 50% 50%);
+}
+
+/* Frame 1: BONUS word, zoom into N, image inside N */
+.cinematic-split-hero__frame--bonus {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s var(--hero-ease);
+}
+
+.cinematic-split-hero__zoom-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  /* transform-origin set in JS from letter N center for perfect zoom */
+}
+
+.cinematic-split-hero__bonus-word {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.02em;
+  padding: 0.08em 0.2em;
+  font-family: 'Bebas Neue', 'Oswald', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(3rem, 18vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #000;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cinematic-split-hero__letter {
+  display: inline-block;
+}
+
+/* Letter N: container for image masked by N shape; width from size-helper so it matches font */
+.cinematic-split-hero__letter--n {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  -webkit-mask-image: var(--n-mask);
+  mask-image: var(--n-mask);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Invisible N so the letter--n container gets correct width/height from font metrics */
+.cinematic-split-hero__n-size-helper {
+  visibility: hidden;
+  white-space: nowrap;
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+.cinematic-split-hero__n-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  /* Slight overlap (50.5%) to avoid seam between halves */
+  height: 50.5%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+
+.cinematic-split-hero__n-half--top {
+  top: 0;
+  background-position: center 0%;
+}
+
+.cinematic-split-hero__n-half--bottom {
+  bottom: 0;
+  background-position: center 100%;
+}
+
+/* Frame 2: POWERFUL (single instance) split reveal */
+.cinematic-split-hero__frame--powerful,
+.cinematic-split-hero__frame--comparator {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.5s var(--hero-ease);
+}
+
+.cinematic-split-hero__split-text {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Bebas Neue', 'Oswald', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.5rem, 12vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cinematic-split-hero__text-half {
+  flex: 0 0 50%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  overflow: hidden;
+}
+
+.cinematic-split-hero__text-half--top {
+  align-items: flex-end;
+  padding-bottom: 0.1em;
+}
+
+.cinematic-split-hero__text-half--bottom {
+  align-items: flex-start;
+  padding-top: 0.1em;
+}
+
+/* Frame 3: POWERFUL slides down, COMPARATOR slides up; meet in center */
+.cinematic-split-hero__two-text-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15em;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Bebas Neue', 'Oswald', system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 10vw, 5.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  -webkit-font-smoothing: antialiased;
+}
+
+.cinematic-split-hero__slide-line {
+  will-change: transform;
+}
+
+.cinematic-split-hero__slide-line--powerful {
+  order: 1;
+}
+
+.cinematic-split-hero__slide-line--comparator {
+  order: 2;
+}
+
+/* CTA */
+.cinematic-split-hero__cta {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #0a0a0a;
+  background: linear-gradient(135deg, #8B5CF6, #FBBF24);
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(139, 92, 246, 0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.cinematic-split-hero__cta:hover {
+  transform: translateX(-50%) scale(1.03);
+  box-shadow: 0 6px 28px rgba(139, 92, 246, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-split-hero__zoom-wrap,
+  .cinematic-split-hero__n-half,
+  .cinematic-split-hero__text-half,
+  .cinematic-split-hero__slide-line,
+  .cinematic-split-hero__frame--bonus,
+  .cinematic-split-hero__frame--full-image,
+  .cinematic-split-hero__frame--powerful,
+  .cinematic-split-hero__frame--comparator {
+    transition: none !important;
+  }
+}

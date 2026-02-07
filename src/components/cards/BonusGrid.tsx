@@ -10,11 +10,11 @@ interface BonusGridProps {
 export function BonusGrid({ bonuses, isLoading }: BonusGridProps) {
   if (isLoading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {[...Array(6)].map((_, i) => (
-          <div 
-            key={i} 
-            className="h-[420px] glass-card animate-pulse"
+          <div
+            key={i}
+            className="h-[380px] rounded-xl bg-card border border-border animate-pulse"
           >
             <div className="p-6 space-y-4">
               <div className="flex items-center gap-3">
@@ -36,15 +36,15 @@ export function BonusGrid({ bonuses, isLoading }: BonusGridProps) {
 
   if (bonuses.length === 0) {
     return (
-      <div className="glass-card p-12 text-center">
-        <p className="text-xl font-semibold text-foreground mb-2">No bonuses found</p>
-        <p className="text-muted-foreground">Try adjusting your filters to see more results.</p>
+      <div className="rounded-xl border border-border bg-card p-10 text-center">
+        <p className="font-semibold text-foreground mb-1">No bonuses found</p>
+        <p className="text-sm text-muted-foreground">Adjust filters to see more results.</p>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
       {bonuses.map((bonus, index) => (
         <motion.div
           key={bonus.id}

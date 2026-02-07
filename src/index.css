@@ -1,24 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Casino Bonus Platform - Design System
-   All colors MUST be HSL.
+/* VOLT Casino Bonus Platform - Design System
+   Dark theme, bright 3D, electric accents
 */
 
 @layer base {
   :root {
-    /* Light mode - not used, defaulting to dark */
-    --background: 222 47% 11%;
-    --foreground: 210 40% 98%;
+    /* Volt brand - Electric Casino */
+    --electric-purple: #8B5CF6;
+    --lightning-gold: #FBBF24;
+    --neon-cyan: #06B6D4;
+    --jackpot-green: #10B981;
+    --vip-red: #EF4444;
+    --dark-bg: #0a0a0a;
+    --card-bg: rgba(15, 23, 42, 0.8);
+    --glass-bg: rgba(139, 92, 246, 0.1);
 
-    --card: 243 47% 20%;
-    --card-foreground: 210 40% 98%;
+    /* HSL for Tailwind compatibility */
+    --background: 0 0% 4%;
+    --foreground: 210 25% 96%;
+
+    --card: 224 28% 14%;
+    --card-foreground: 210 25% 96%;
 
     --popover: 243 47% 20%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 258 90% 66%;
+    --primary: 263 70% 58%;
     --primary-foreground: 210 40% 98%;
 
     --secondary: 217 33% 17%;
@@ -27,40 +39,45 @@
     --muted: 217 33% 17%;
     --muted-foreground: 215 20% 65%;
 
-    --accent: 38 92% 50%;
+    --accent: 43 96% 56%;
     --accent-foreground: 222 47% 11%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 243 30% 25%;
-    --input: 243 30% 25%;
-    --ring: 258 90% 66%;
+    --border: 220 20% 22%;
+    --input: 220 20% 22%;
+    --ring: 263 70% 58%;
 
     --radius: 0.75rem;
 
-    /* Casino custom tokens */
-    --casino-purple: 258 90% 66%;
-    --casino-gold: 38 92% 50%;
+    /* Volt / Casino tokens */
+    --casino-purple: 263 70% 58%;
+    --casino-gold: 43 96% 56%;
     --casino-green: 160 84% 39%;
     --casino-red: 0 84% 60%;
     --casino-navy: 222 47% 11%;
     --casino-navy-light: 243 47% 20%;
+    --casino-cyan: 187 94% 43%;
 
     /* Glassmorphism */
-    --glass-bg: 243 47% 20% / 0.6;
+    --glass-bg: 263 70% 58% / 0.1;
     --glass-border: 0 0% 100% / 0.125;
     --glass-shadow: 0 0% 0% / 0.37;
 
-    /* Sidebar - using casino theme */
     --sidebar-background: 222 47% 11%;
     --sidebar-foreground: 210 40% 98%;
-    --sidebar-primary: 258 90% 66%;
+    --sidebar-primary: 263 70% 58%;
     --sidebar-primary-foreground: 210 40% 98%;
     --sidebar-accent: 243 47% 20%;
     --sidebar-accent-foreground: 210 40% 98%;
     --sidebar-border: 243 30% 25%;
-    --sidebar-ring: 258 90% 66%;
+    --sidebar-ring: 263 70% 58%;
+
+    /* Cinematic hero */
+    --hero-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --hero-letter-spacing-start: 0.02em;
+    --hero-letter-spacing-end: -0.05em;
   }
 
   .dark {
@@ -110,62 +127,79 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Full viewport sections; first panel uses normal stop so user can scroll through it and see the zoom */
+  body.intro-scroll {
+    scroll-snap-type: y proximity;
+    overflow-x: hidden;
+  }
+  body.intro-scroll .intro-panel {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    height: 100vh;
+    min-height: 100vh;
+  }
+  body.intro-scroll .intro-panel:first-of-type {
+    scroll-snap-stop: normal;
   }
 
   body {
-    @apply bg-background text-foreground antialiased;
+    @apply bg-dark-bg text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: hsl(var(--foreground));
+    font-feature-settings: "ss01", "ss02", "cv01";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1 {
+    @apply font-extrabold tracking-tight;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    @apply font-bold tracking-tight;
+    letter-spacing: -0.025em;
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer components {
-  /* Glassmorphism card */
+  /* Card - clean solid panel */
   .glass-card {
-    @apply relative overflow-hidden rounded-2xl;
-    background: hsl(var(--glass-bg));
-    backdrop-filter: blur(20px) saturate(180%);
-    border: 1px solid hsl(var(--glass-border));
-    box-shadow: 
-      0 8px 32px hsl(var(--glass-shadow)),
-      inset 0 1px 0 hsl(0 0% 100% / 0.1);
+    @apply relative overflow-hidden rounded-xl border border-border bg-card transition-shadow duration-200;
+    box-shadow: 0 1px 2px hsl(0 0% 0% / 0.2);
   }
 
-  /* Glassmorphism button */
+  .glass-card:hover {
+    box-shadow: 0 4px 12px hsl(0 0% 0% / 0.25);
+  }
+
+  /* Primary CTA button - solid accent */
   .glass-button {
-    @apply relative overflow-hidden rounded-xl px-6 py-3 font-semibold transition-all duration-300;
-    background: linear-gradient(
-      135deg,
-      hsl(var(--casino-purple) / 0.8),
-      hsl(var(--casino-gold) / 0.8)
-    );
-    backdrop-filter: blur(10px);
-    border: 1px solid hsl(0 0% 100% / 0.3);
-    box-shadow: 0 4px 20px hsl(var(--casino-purple) / 0.4);
+    @apply inline-flex items-center justify-center rounded-lg px-5 py-2.5 font-semibold text-background transition-all duration-200;
+    background: hsl(var(--accent));
+    border: 1px solid hsl(var(--accent) / 0.9);
   }
 
   .glass-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 30px hsl(var(--casino-purple) / 0.6);
+    filter: brightness(1.1);
+    box-shadow: 0 4px 12px hsl(var(--accent) / 0.35);
   }
 
-  /* Gold shimmer border for featured cards */
+  .glass-button:active {
+    transform: scale(0.98);
+  }
+
+  /* Subtle highlight for featured cards */
   .shimmer-border {
-    position: relative;
-  }
-
-  .shimmer-border::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: inherit;
-    background: linear-gradient(
-      90deg,
-      transparent 0%,
-      hsl(var(--casino-gold)) 50%,
-      transparent 100%
-    );
-    background-size: 200% 100%;
-    animation: shimmer-move 2s linear infinite;
-    z-index: -1;
+    @apply ring-1 ring-casino-gold/40;
   }
 
   /* 3D card flip container */
@@ -184,18 +218,53 @@
   .rotate-y-180 {
     transform: rotateY(180deg);
   }
+
+  /* Volt glassmorphic card */
+  .glass-card-volt {
+    @apply relative overflow-hidden rounded-xl border border-white/10;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(139, 92, 246, 0.1);
+  }
+
+  .glass-card-volt:hover {
+    box-shadow: 0 20px 60px rgba(139, 92, 246, 0.25), 0 0 0 1px rgba(139, 92, 246, 0.2);
+  }
+
+  /* Shimmer button - Volt CTA */
+  .shimmer-button {
+    @apply relative overflow-hidden font-semibold rounded-lg px-6 py-3;
+    background: linear-gradient(135deg, var(--electric-purple) 0%, var(--lightning-gold) 100%);
+    color: #0a0a0a;
+  }
+
+  .shimmer-button::after {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.4),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer-move 2s infinite;
+  }
+
+  .shimmer-button:hover::after {
+    opacity: 1;
+  }
+
+  /* Pulse badge for exclusive */
+  .pulse-badge {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
 }
 
 @layer utilities {
-  /* Gradient text */
+  /* Accent text - single brand color */
   .gradient-text {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(
-      135deg,
-      hsl(var(--casino-purple)),
-      hsl(var(--casino-gold)),
-      hsl(var(--casino-green))
-    );
+    color: hsl(var(--accent));
   }
 
   /* Animated gradient background */
@@ -295,6 +364,21 @@
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Float animations for casino elements */
+.animate-float-slow {
+  animation: float 8s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float 6s ease-in-out infinite;
+  animation-delay: 0.5s;
+}
+
+.animate-float-fast {
+  animation: float 4s ease-in-out infinite;
+  animation-delay: 1s;
 }
 
 /* Reduced motion */

@@ -4,7 +4,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '1',
     casino_name: 'Stake Casino',
-    casino_logo: '🎰',
+    casino_logo: 'slots',
     casino_url: 'https://stake.com',
     bonus_type: 'welcome',
     bonus_title: '200% up to $1,000 + 50 Free Spins',
@@ -34,7 +34,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '2',
     casino_name: 'BC.Game',
-    casino_logo: '🎲',
+    casino_logo: 'dice',
     casino_url: 'https://bc.game',
     bonus_type: 'welcome',
     bonus_title: '180% up to $5,000 + 100 Free Spins',
@@ -64,7 +64,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '3',
     casino_name: 'Rollbit',
-    casino_logo: '🎯',
+    casino_logo: 'target',
     casino_url: 'https://rollbit.com',
     bonus_type: 'welcome',
     bonus_title: '150% up to $500 + 25 Free Spins',
@@ -94,7 +94,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '4',
     casino_name: 'Roobet',
-    casino_logo: '🦘',
+    casino_logo: 'roo',
     casino_url: 'https://roobet.com',
     bonus_type: 'nodeposit',
     bonus_title: '$25 Free No Deposit Bonus',
@@ -124,7 +124,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '5',
     casino_name: 'Duelbits',
-    casino_logo: '⚔️',
+    casino_logo: 'swords',
     casino_url: 'https://duelbits.com',
     bonus_type: 'freespins',
     bonus_title: '100 Free Spins on Big Bass Bonanza',
@@ -154,7 +154,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '6',
     casino_name: 'Gamdom',
-    casino_logo: '💎',
+    casino_logo: 'diamond',
     casino_url: 'https://gamdom.com',
     bonus_type: 'cashback',
     bonus_title: '15% Weekly Cashback up to $1,000',
@@ -184,7 +184,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '7',
     casino_name: 'Metaspins',
-    casino_logo: '🌀',
+    casino_logo: 'vortex',
     casino_url: 'https://metaspins.com',
     bonus_type: 'welcome',
     bonus_title: '100% up to $2,000 + 200 Free Spins',
@@ -214,7 +214,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '8',
     casino_name: 'Cloudbet',
-    casino_logo: '☁️',
+    casino_logo: 'cloud',
     casino_url: 'https://cloudbet.com',
     bonus_type: 'welcome',
     bonus_title: '100% up to 5 BTC',
@@ -244,7 +244,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '9',
     casino_name: 'Shuffle',
-    casino_logo: '🃏',
+    casino_logo: 'cards',
     casino_url: 'https://shuffle.com',
     bonus_type: 'welcome',
     bonus_title: '200% up to $3,000 + 75 Free Spins',
@@ -304,7 +304,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '11',
     casino_name: 'Wild.io',
-    casino_logo: '🐺',
+    casino_logo: 'wolf',
     casino_url: 'https://wild.io',
     bonus_type: 'reload',
     bonus_title: '50% Reload Bonus up to $500',
@@ -334,7 +334,7 @@ export const mockBonuses: CasinoBonus[] = [
   {
     id: '12',
     casino_name: 'Vave Casino',
-    casino_logo: '🌊',
+    casino_logo: 'waves',
     casino_url: 'https://vave.com',
     bonus_type: 'welcome',
     bonus_title: '100% up to 1 BTC + 100 Free Spins',
@@ -386,7 +386,7 @@ export const countries = [
 ];
 
 export const paymentMethods = [
-  { id: 'crypto', name: 'Cryptocurrency', icon: '🪙' },
-  { id: 'credit_card', name: 'Credit Card', icon: '💳' },
-  { id: 'ewallet', name: 'E-Wallet', icon: '📱' },
+  { id: 'crypto', name: 'Cryptocurrency', iconId: 'crypto' as const },
+  { id: 'credit_card', name: 'Credit Card', iconId: 'credit_card' as const },
+  { id: 'ewallet', name: 'E-Wallet', iconId: 'ewallet' as const },
 ];

@@ -7,7 +7,9 @@ import {
   Coins, 
   RefreshCw,
   Percent,
-  ChevronDown
+  ChevronDown,
+  CreditCard,
+  Smartphone
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -63,8 +65,7 @@ function FilterContent({
     <div className="space-y-6">
       {/* Bonus Type */}
       <div>
-        <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-          <Gift className="w-4 h-4 text-casino-purple" />
+        <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
           Bonus Type
         </h3>
         <div className="space-y-2">
@@ -77,7 +78,7 @@ function FilterContent({
                 <Checkbox
                   checked={filters.bonusTypes.includes(type)}
                   onCheckedChange={() => onToggleBonusType(type)}
-                  className="border-border data-[state=checked]:bg-casino-purple data-[state=checked]:border-casino-purple"
+                  className="border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                 />
                 <Icon className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                 <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
@@ -94,8 +95,7 @@ function FilterContent({
 
       {/* Bonus Amount Range */}
       <div>
-        <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-          <Coins className="w-4 h-4 text-casino-gold" />
+        <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
           Bonus Amount
         </h3>
         <div className="px-1">
@@ -119,9 +119,8 @@ function FilterContent({
 
       {/* Wagering Requirements */}
       <div>
-        <h3 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-          <RefreshCw className="w-4 h-4 text-casino-green" />
-          Wagering Requirements
+        <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
+          Wagering
         </h3>
         <div className="space-y-2">
           {[
@@ -136,8 +135,8 @@ function FilterContent({
               <div 
                 className={cn(
                   "w-4 h-4 rounded-full border-2 flex items-center justify-center transition-colors",
-                  filters.wageringLevel === value 
-                    ? "border-casino-purple" 
+                  filters.wageringLevel === value
+                    ? "border-primary bg-primary/10"
                     : "border-border"
                 )}
                 onClick={() => onUpdateFilter(
@@ -146,7 +145,7 @@ function FilterContent({
                 )}
               >
                 {filters.wageringLevel === value && (
-                  <div className="w-2 h-2 rounded-full bg-casino-purple" />
+                  <div className="w-2 h-2 rounded-full bg-primary" />
                 )}
               </div>
               <span className={cn("text-sm", color)}>{label}</span>
@@ -157,18 +156,18 @@ function FilterContent({
 
       {/* Country Selector */}
       <div>
-        <h3 className="text-sm font-semibold text-foreground mb-3">
-          🌍 Your Country
+        <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
+          Country
         </h3>
         <Select
-          value={filters.country || ''}
-          onValueChange={(value) => onUpdateFilter('country', value || null)}
+          value={filters.country || 'all'}
+          onValueChange={(value) => onUpdateFilter('country', value === 'all' ? null : value)}
         >
           <SelectTrigger className="w-full bg-secondary border-border">
             <SelectValue placeholder="Select country" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="">All Countries</SelectItem>
+            <SelectItem value="all">All Countries</SelectItem>
             {countries.map((country) => (
               <SelectItem key={country.code} value={country.code}>
                 {country.flag} {country.name}
@@ -180,36 +179,41 @@ function FilterContent({
 
       {/* Payment Methods */}
       <div>
-        <h3 className="text-sm font-semibold text-foreground mb-3">
-          💳 Payment Methods
+        <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider mb-3">
+          Payment
         </h3>
         <div className="space-y-2">
-          {paymentMethods.map(({ id, name, icon }) => (
-            <label 
-              key={id}
-              className="flex items-center gap-3 cursor-pointer group"
-            >
-              <Checkbox
-                checked={filters.paymentMethods.includes(id)}
-                onCheckedChange={() => onTogglePaymentMethod(id)}
-                className="border-border data-[state=checked]:bg-casino-purple data-[state=checked]:border-casino-purple"
-              />
-              <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
-                {icon} {name}
-              </span>
-            </label>
-          ))}
+          {paymentMethods.map(({ id, name, iconId }) => {
+            const PaymentIcon = iconId === 'crypto' ? Coins : iconId === 'credit_card' ? CreditCard : Smartphone;
+            return (
+              <label 
+                key={id}
+                className="flex items-center gap-3 cursor-pointer group"
+              >
+                <Checkbox
+                  checked={filters.paymentMethods.includes(id)}
+                  onCheckedChange={() => onTogglePaymentMethod(id)}
+                  className="border-border data-[state=checked]:bg-primary data-[state=checked]:border-primary"
+                />
+                <PaymentIcon className="w-4 h-4 text-muted-foreground group-hover:text-casino-gold transition-colors" />
+                <span className="text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                  {name}
+                </span>
+              </label>
+            );
+          })}
         </div>
       </div>
 
       {/* Clear Filters */}
-      <Button 
-        variant="outline" 
-        className="w-full border-border"
+      <Button
+        variant="ghost"
+        size="sm"
+        className="w-full text-muted-foreground"
         onClick={onClearFilters}
       >
-        <X className="w-4 h-4 mr-2" />
-        Clear All Filters
+        <X className="w-3.5 h-3.5 mr-2" />
+        Clear filters
       </Button>
     </div>
   );
@@ -222,20 +226,21 @@ export function FilterPanel(props: FilterPanelProps) {
     return (
       <Sheet>
         <SheetTrigger asChild>
-          <Button 
-            variant="outline" 
-            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 glass-card border-border shadow-lg"
+          <Button
+            variant="outline"
+            size="sm"
+            className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 bg-card border-border shadow-lg rounded-full"
           >
             <Filter className="w-4 h-4 mr-2" />
             Filters
             {props.activeFilterCount > 0 && (
-              <Badge className="ml-2 bg-casino-purple">
+              <Badge className="ml-2 bg-primary">
                 {props.activeFilterCount}
               </Badge>
             )}
           </Button>
         </SheetTrigger>
-        <SheetContent side="bottom" className="glass-card border-t border-border max-h-[80vh] overflow-y-auto">
+        <SheetContent side="bottom" className="bg-card border-t border-border max-h-[80vh] overflow-y-auto rounded-t-xl">
           <SheetHeader className="mb-4">
             <SheetTitle className="flex items-center justify-between">
               <span>Filters</span>
@@ -252,19 +257,19 @@ export function FilterPanel(props: FilterPanelProps) {
 
   return (
     <motion.aside
-      initial={{ opacity: 0, x: -20 }}
+      initial={{ opacity: 0, x: -12 }}
       animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5 }}
-      className="w-72 shrink-0"
+      transition={{ duration: 0.4 }}
+      className="w-64 shrink-0"
     >
-      <div className="glass-card p-5 sticky top-4">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <Filter className="w-5 h-5 text-casino-purple" />
+      <div className="rounded-xl border border-border bg-card p-4 sticky top-20">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
+            <Filter className="w-4 h-4 text-muted-foreground" />
             Filters
           </h2>
-          <span className="text-sm text-muted-foreground">
-            {props.resultCount} results
+          <span className="text-xs text-muted-foreground">
+            {props.resultCount}
           </span>
         </div>
         
